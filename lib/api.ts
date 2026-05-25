@@ -1,7 +1,9 @@
 import axios from 'axios';
 import type { Tour, Scene, Hotspot, HotspotType } from './types';
 
-const api = axios.create({ baseURL: 'http://localhost:5000' });
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000';
+
+const api = axios.create({ baseURL: API_URL });
 
 // Tours
 export const getTours = () => api.get<Tour[]>('/tours').then(r => r.data);

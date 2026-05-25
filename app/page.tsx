@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import { getTours, createTour, deleteTour } from '@/lib/api';
+import { getTours, createTour, deleteTour, API_URL } from '@/lib/api';
 import { Tour } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -205,7 +205,7 @@ function TourCard({
   onDelete: () => void;
 }) {
   const thumb = tour.scenes[0]?.panoramaUrl;
-  const thumbSrc = thumb ? `http://localhost:5000${thumb}` : null;
+  const thumbSrc = thumb ? `${API_URL}${thumb}` : null;
 
   return (
     <motion.div

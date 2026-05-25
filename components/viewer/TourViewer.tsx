@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Tour, Scene } from '@/lib/types';
+import { API_URL } from '@/lib/api';
 
 interface Props {
   tour: Tour;
@@ -115,7 +116,7 @@ export function TourViewer({ tour }: Props) {
 
         return {
           id: scene.id,
-          panorama: `http://localhost:5000${scene.panoramaUrl}`,
+          panorama: `${API_URL}${scene.panoramaUrl}`,
           name: scene.name,
           links,
           markers,

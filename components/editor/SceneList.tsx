@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, Reorder } from 'framer-motion';
 import { useMutation } from '@tanstack/react-query';
 import { useEditorStore } from '@/lib/store';
-import { updateScene, deleteScene, reorderScenes } from '@/lib/api';
+import { updateScene, deleteScene, reorderScenes, API_URL } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -119,7 +119,7 @@ export function SceneList() {
                     {scene.panoramaUrl && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={`http://localhost:5000${scene.panoramaUrl}`}
+                        src={`${API_URL}${scene.panoramaUrl}`}
                         alt={scene.name}
                         className="w-full h-full object-cover"
                       />

@@ -6,6 +6,7 @@ import { createHotspot, updateHotspot, updateScene } from '@/lib/api';
 import { toast } from 'sonner';
 import { ToolMode, Hotspot } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { API_URL } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMutation } from '@tanstack/react-query';
 
@@ -162,7 +163,7 @@ export function PanoramaViewer() {
 
       const viewer = new Viewer({
         container: containerRef.current!,
-        panorama: `http://localhost:5000${activeScene.panoramaUrl}`,
+        panorama: `${API_URL}${activeScene.panoramaUrl}`,
         defaultYaw: (activeScene.defaultYaw * Math.PI) / 180,
         defaultPitch: (activeScene.defaultPitch * Math.PI) / 180,
         navbar: false,
